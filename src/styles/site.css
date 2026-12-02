@@ -289,11 +289,16 @@ a:hover > .arrow {
   z-index: 50;
   background: #ffffff;
   border-bottom: 1px solid rgba(10, 10, 10, 0.06);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, margin-bottom 0.3s ease;
 }
+/* De header krimpt bij scrollen 12px (padding 18 → 12). Die ruimte komt er als
+   marge onder terug, zodat de inhoud niet verschuift. Anders schuift de pagina
+   rond scrollY 8 heen en weer: krimpen → scrollpositie zakt onder de drempel →
+   groeien → weer erboven, en zo door. */
 .site-header.is-scrolled {
   border-bottom-color: rgba(10, 10, 10, 0.08);
   box-shadow: 0 6px 24px -12px rgba(10, 10, 10, 0.18);
+  margin-bottom: 12px;
 }
 .site-header__inner {
   max-width: var(--container);
@@ -531,6 +536,9 @@ html.menu-open .site-header {
   .site-header.is-scrolled .site-header__inner {
     padding-top: 14px;
     padding-bottom: 14px;
+  }
+  .site-header.is-scrolled {
+    margin-bottom: 0;
   }
 }
 @media (max-width: 380px) {
